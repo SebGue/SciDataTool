@@ -251,7 +251,7 @@ def integrate(values, ax_val, index, Nper, is_aper, is_phys, is_mean=False):
                 # in case of periodicity (respectively anti-periodicity)
                 values_full[-1, ...] = values[0, ...]
             # Integrate along axis
-            values = Nper * np.trapz(values_full, x=ax_full, axis=0)
+            values = Nper * scp_int.trapezoid(values_full, x=ax_full, axis=0)
             # Readd first dim and swap axes back to origin
             values = np.swapaxes(values[None, ...], 0, index)
 
